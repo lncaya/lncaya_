@@ -1,0 +1,10 @@
+{
+  "novel": [
+    {"title": "Bab 1: Awal Cerita", "file": "novel/bab1.html"},
+    {"title": "Bab 2: Petualangan", "file": "novel/bab2.html"}
+  ],
+  "manga": [
+    {"title": "Chapter 1", "file": "manga/chapter1.html"},
+    {"title": "Chapter 2", "file": "manga/chapter2.html"}
+  ]
+}

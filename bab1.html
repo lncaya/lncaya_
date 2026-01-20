@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bab 1: Awal Cerita</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <h1>Bab 1: Awal Cerita</h1>
+    <a href="../index.html">← Kembali ke Library</a>
+  </header>
+
+  <article>
+    <p>Ini isi bab 1 novelmu. Kamu bisa menulis cerita panjang di sini.</p>
+    <p>Bisa menambahkan ilustrasi:</p>
+    <img src="../manga/images/001.jpg" alt="Ilustrasi Bab 1" />
+  </article>
+
+  <nav id="nav-buttons">
+    <button id="prev">← Previous</button>
+    <button id="next">Next →</button>
+  </nav>
+
+  <script>
+    fetch('../daftar-bab.json')
+      .then(res => res.json())
+      .then(data => {
+        const allPages = window.location.pathname.includes('novel') ? data.novel : data.manga;
+        const currentFile = window.location.pathname.split('/').slice(-2).join('/');
+        const currentIndex = allPages.findIndex(p => p.file.endsWith(currentFile));
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        if(currentIndex > 0) prevBtn.onclick = () => window.location.href = '../' + allPages[currentIndex-1].file;
+        else prevBtn.style.visibility = 'hidden';
+        if(currentIndex < allPages.length - 1) nextBtn.onclick = () => window.location.href = '../' + allPages[currentIndex+1].file;
+        else nextBtn.style.visibility = 'hidden';
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Novella & Manga</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📖 My Novella & Manga Library</h1>
+    <button id="toggle-dark">🌓 Dark Mode</button>
+  </header>
+
+  <main>
+    <section id="novel">
+      <h2>Novella</h2>
+      <ul></ul>
+    </section>
+
+    <section id="manga">
+      <h2>Manga</h2>
+      <ul></ul>
+    </section>
+
+    <section>
+      <h2>Unggah Ilustrasi (Pribadi)</h2>
+      <input type="file" id="upload-img" accept="image/*" multiple>
+      <div id="preview"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 My Web Novel & Manga</p>
+  </footer>
+
+  <script>
+    // Load bab/chapter otomatis
+    fetch('daftar-bab.json')
+      .then(res => res.json())
+      .then(data => {
+        const novelList = document.querySelector('#novel ul');
+        data.novel.forEach(bab => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = bab.file;
+          a.textContent = bab.title;
+          li.appendChild(a);
+          novelList.appendChild(li);
+        });
+
+        const mangaList = document.querySelector('#manga ul');
+        data.manga.forEach(ch => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = ch.file;
+          a.textContent = ch.title;
+          li.appendChild(a);
+          mangaList.appendChild(li);
+        });
+      });
+
+    // Dark Mode toggle
+    const toggle = document.getElementById('toggle-dark');
+    toggle.onclick = () => {
+      document.body.classList.toggle('dark-mode');
+      if(document.body.classList.contains('dark-mode')){
+        localStorage.setItem('darkMode', 'true');
+      } else {
+        localStorage.setItem('darkMode', 'false');
+      }
+    };
+    if(localStorage.getItem('darkMode') === 'true'){
+      document.body.classList.add('dark-mode');
+    }
+
+    // Upload preview images
+    const upload = document.getElementById('upload-img');
+    const preview = document.getElementById('preview');
+    upload.addEventListener('change', () => {
+      preview.innerHTML = '';
+      Array.from(upload.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.style.maxWidth = '100%';
+          img.style.margin = '10px 0';
+          preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
